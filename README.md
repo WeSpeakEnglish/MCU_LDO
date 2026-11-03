@@ -20,8 +20,8 @@ V_load = V_bat − V_drain
 ![Schematic: XIAO SAMD21 adjustable low-side linear regulator](docs/schematic.svg)
 
 Both **VD** labels are the same net (Q1 drain). All ground symbols go to BAT– at one
-point near Q1's source. Not shown: C3/C4 at the 78L05, and the flyback diode across
-an inductive load. 
+point near Q1's source. Not shown: the flyback diode across
+an inductive load. A PNG version is in [`docs/schematic.png`](docs/schematic.png).
 
 ---
 
@@ -51,7 +51,8 @@ Default after power-up or reset: **12.00 V, ON, P1**.
 | Ref | Part | Value / type | Notes |
 |---|---|---|---|
 | U1 | Seeed XIAO SAMD21 | — | Controller, DAC on A0 |
-| U2 | 78L05 | 5 V LDO, max 30 V in | Powers the XIAO via its 5V pin; needs V_bat ≥ ~6.7 V |
+| U2 | 78L05 | 5 V LDO, max 30 V in | Powers the XIAO via its 5V pin; needs V_bat ≥ ~7.2 V (incl. R7 drop) |
+| R7 | Resistor | 100 Ω, 0.25 W | +Vbat → C3, RC filter and inrush/spike limiting for the 78L05 |
 | Q1 | Infineon IRL40SC228 | N-MOSFET, 40 V, D2PAK-7 | Needs a heatsink |
 | R_PD | Resistor | 100 kΩ | A0 → GND (DAC side), keeps Q1 off when DAC is not driving |
 | R_G | Resistor | 10 kΩ | A0 → gate, isolates DAC from gate capacitance |
@@ -60,8 +61,8 @@ Default after power-up or reset: **12.00 V, ON, P1**.
 | C1, C2 | Capacitor | 10 nF | ADC filter at A1 and A2 |
 | R5 | Resistor | 47 kΩ | NTC pull-up from the XIAO 3V3 pin (output) |
 | NTC | Thermistor | 10 kΩ, B = 3950 | On Q1's heatsink (optional) |
-| C3 | Capacitor | 330 nF | 78L05 input |
-| C4 | Capacitor | ≥ 10 µF | 78L05 output |
+| C3 | Capacitor | 10 µF, ≥ 25 V | 78L05 input, after R7 |
+| C4 | Capacitor | 10 µF | 78L05 output |
 | D1 | Diode | Schottky or fast diode | Across load, only for inductive loads |
 
 ### Wiring
@@ -73,6 +74,11 @@ Default after power-up or reset: **12.00 V, ON, P1**.
 | A2 / D2 | PA10 (ADC) | Divider: 100 kΩ from +Vbat, 4.7 kΩ to GND, 10 nF to GND |
 | A3 / D3 | PA11 (ADC) | 47 kΩ from XIAO 3V3 pin; NTC 10 kΩ to GND (optional) |
 | 5V | — | 78L05 output |
+
+**Supply filter:** +Vbat → R7 (100 Ω) → C3 (10 µF) → 78L05 → C4 (10 µF) → XIAO 5V pin.
+R7 and C3 form a low-pass filter (τ ≈ 1 ms, corner ≈ 160 Hz) that keeps load-switching
+spikes on the battery line away from the regulator and limits the inrush current into C3.
+At ~5 mA of XIAO current R7 drops only ~0.5 V and dissipates ~2.5 mW.
 | 3V3 | — | Output of the XIAO's onboard regulator: only for the NTC pull-up, do not feed it |
 | GND | — | BAT– at the star point near Q1's source |
 
@@ -242,7 +248,12 @@ Vset=12.00 ON Vbat=14.10 Vd=2.09 Vload=12.01 DAC=612 T=41.3 dt_max=1040 overruns
 
 ### 1. Calibration
 
-Set `CAL_VBAT = real / measured_Vbat` and `CAL_VDRAIN = real / measured_Vd`.
+1. Disconnect the load. Apply a known voltage (e.g. 12.00 V from a bench supply)
+   to both divider inputs.
+2. Read `Vbat` and `Vd` on the Serial monitor.
+3. Set `CAL_VBAT = real / measured_Vbat` and `CAL_VDRAIN = real / measured_Vd`.
+
+A correction of several percent usually points to a wrong or badly soldered resistor.
 
 ### 2. Loop timing
 
@@ -268,7 +279,7 @@ or the ADC settings changes the loop speed, so recheck `dt_max` after such chang
 |---|---|---|
 | Load blinks, `OVERTEMP` toggles | NTC missing or wired wrong, A3 floating | Set `USE_NTC 0` or check the NTC wiring |
 | Load blinks fast, `DAC` and `Vload` swing | Loop gains don't match the loop speed | Check `dt_max`; set `LOOP_US` close to it or rescale the gains |
-| Load blinks slowly, Serial reconnects | XIAO resets when the load switches | Add C3/C4 at the 78L05, check the star ground, check V_bat ≥ 6.7 V |
+| Load blinks slowly, Serial reconnects | XIAO resets when the load switches | Check R7/C3/C4 at the 78L05, check the star ground, check V_bat ≥ 7.2 V |
 | `Vload` wrong but stable | Calibration or divider error | Redo calibration, check R1–R4 |
 | Q1 never turns on | DAC reference not AVCC, or gate wiring | Keep DAC on AVCC, check 100 k / 10 k |
 | Q1 stays on without power to the XIAO | Pull-down or series resistor open | Check the 100 kΩ A0 → GND and the 10 kΩ A0 → gate |
