@@ -21,7 +21,7 @@ V_load = V_bat − V_drain
 
 Both **VD** labels are the same net (Q1 drain). All ground symbols go to BAT– at one
 point near Q1's source. Not shown: the flyback diode across
-an inductive load. A PNG version is in [`docs/schematic.png`](docs/schematic.png).
+an inductive load. 
 
 ---
 
