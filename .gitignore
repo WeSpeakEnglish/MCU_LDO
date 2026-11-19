@@ -1,2 +1,8 @@
 *.bat
 **/*Zone.Identifier
+.history/
+.history/
+*-backups/
+*.lck
+fp-info-cache
+*.kicad_prl
