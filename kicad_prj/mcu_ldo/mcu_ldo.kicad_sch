@@ -1259,7 +1259,7 @@
 					(justify left top)
 				)
 			)
-			(property "Footprint" "TO254P483X1016X1994-3P"
+			(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
 				(at 11.43 -98.73 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1915,7 +1915,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-14P-Add-On"
+			(property "Footprint" "Seeed_XIAO:XIAO-14P-Add-On"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)

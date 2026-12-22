@@ -28,7 +28,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-14P-Add-On"
+		(property "Footprint" "Seeed_XIAO:XIAO-14P-Add-On"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -356,7 +356,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-14P-Add-On-PRO"
+		(property "Footprint" ""
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -686,7 +686,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-23P-Add-On-Plus"
+		(property "Footprint" ""
 			(at 22.098 -26.67 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1268,7 +1268,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-ESP32-C3-SMD"
+		(property "Footprint" ""
 			(at -38.608 -24.384 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1743,7 +1743,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-ESP32-C5-SMD"
+		(property "Footprint" ""
 			(at -2.54 -8.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2272,7 +2272,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-ESP32-C6-SMD"
+		(property "Footprint" ""
 			(at -2.54 5.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2780,7 +2780,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-ESP32-S3-Plus-SMD"
+		(property "Footprint" ""
 			(at 3.302 -12.192 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3571,7 +3571,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-ESP32-S3-SMD"
+		(property "Footprint" ""
 			(at 4.318 -29.972 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4101,7 +4101,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-MG24-SMD"
+		(property "Footprint" ""
 			(at 0 11.43 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4841,7 +4841,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-R4-SMD"
+		(property "Footprint" ""
 			(at 0 11.43 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5462,7 +5462,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-RP2040-SMD"
+		(property "Footprint" ""
 			(at 4.318 -29.972 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5902,7 +5902,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-RP2350-DIP"
+		(property "Footprint" ""
 			(at 4.318 26.67 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6414,7 +6414,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-RP2350-SMD"
+		(property "Footprint" ""
 			(at 0.508 10.414 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7119,7 +7119,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-SAMD21-SMD"
+		(property "Footprint" "Seeed_XIAO:XIAO-SAMD21-SMD"
 			(at 4.318 -29.972 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8268,7 +8268,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-nRF52840-SMD"
+		(property "Footprint" ""
 			(at -8.89 5.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8742,7 +8742,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-nRF52840-Plus-SMD"
+		(property "Footprint" ""
 			(at -8.382 -13.97 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10994,7 +10994,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Seeed_Studio_XIAO_Series:XIAO-nRF54l15-SMD"
+		(property "Footprint" ""
 			(at 0 12.7 0)
 			(show_name no)
 			(do_not_autoplace no)

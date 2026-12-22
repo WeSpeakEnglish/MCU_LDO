@@ -25,7 +25,7 @@
   (pad 1 thru_hole rect (at 0 0) (size 2.07 2.07) (drill 1.38) (layers *.Cu *.Mask))
   (pad 2 thru_hole circle (at 2.54 0) (size 2.07 2.07) (drill 1.38) (layers *.Cu *.Mask))
   (pad 3 thru_hole circle (at 5.08 0) (size 2.07 2.07) (drill 1.38) (layers *.Cu *.Mask))
-  (model IRLB8721PBF.stp
+  (model "${KIPRJMOD}/3D/TO-220_leads_5mm.step"
     (at (xyz 0 0 0))
     (scale (xyz 1 1 1))
     (rotate (xyz 0 0 0))
